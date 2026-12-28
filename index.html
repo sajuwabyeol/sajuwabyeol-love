@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141e35">
+<title>2027 연애·재회 카드 뽑기 | 사주와별</title>
+<meta name="description" content="질문 2개, 카드 3장 중 한 장만 뒤집으면 끝나는 1분 무료 테스트. 지금 내 연애·재회 흐름을 카드로 확인해 보세요. 재미로 보는 무료 미니 테스트, 사주와별.">
+<meta property="og:title" content="2027 연애·재회 카드 뽑기 — 사주와별">
+<meta property="og:description" content="질문 2개, 카드 3장 중 한 장만 뒤집으면 끝. 지금 내 연애·재회 흐름을 카드로 1분 만에 확인해 보세요.">
+<meta property="og:type" content="website">
+<!-- 호스팅 후 미리보기 이미지를 쓰려면 아래 주석을 풀고 이미지 주소를 넣으세요 (선택)
+<meta property="og:image" content="https://내-주소/og-image.png">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141e35'/%3E%3Cpath d='M50 16 L58 42 L84 50 L58 58 L50 84 L42 58 L16 50 L42 42 Z' fill='%23e9c987'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#141e35;
+  --navy-deep:#0c1425;
+  --navy-soft:#1c2c4e;
+  --cream:#faf6ee;
+  --cream-dim:#d9d2c3;
+  --gold:#c49a45;
+  --gold-light:#e9c987;
+  --ink:#1d2a45;
+  --serif:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang",Georgia,serif;
+  --sans:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{
+  min-height:100vh;min-height:100dvh;
+  color:var(--cream);
+  font-family:var(--sans);
+  font-size:15px;line-height:1.6;letter-spacing:-.01em;
+  background-color:#0d1526;
+  background-image:radial-gradient(120% 70% at 50% -10%, #273a66 0%, #182644 36%, #101b34 66%, #0a1122 100%);
+  background-repeat:no-repeat;
+  overflow-x:hidden;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+
+/* ===== 밤하늘 배경 별 ===== */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;display:block;border-radius:50%;background:#fff;opacity:.5;
+  animation:twinkle var(--dur,3s) ease-in-out var(--del,0s) infinite alternate}
+@keyframes twinkle{from{opacity:.12;transform:scale(.75)}to{opacity:.9;transform:scale(1.2)}}
+
+.app{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:14px 20px calc(42px + env(safe-area-inset-bottom, 0px))}
+
+/* ===== 상단 바 ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 0}
+.brand{display:flex;align-items:center;gap:7px;font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--cream)}
+.brand .bstar{color:var(--gold-light);font-size:16px;line-height:1}
+.badge-free{font-size:11px;letter-spacing:.04em;color:var(--gold-light);border:1px solid rgba(196,154,69,.55);border-radius:999px;padding:3px 10px;background:rgba(196,154,69,.08);white-space:nowrap}
+
+/* ===== 화면 전환 ===== */
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .45s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== 인트로 ===== */
+.hero-arch{display:block;width:158px;height:auto;margin:6px auto 0;filter:drop-shadow(0 10px 26px rgba(196,154,69,.22))}
+.hero-title{font-family:var(--serif);font-weight:700;font-size:clamp(24px,7vw,30px);line-height:1.36;text-align:center;margin:10px 0 8px;letter-spacing:-.02em}
+.hero-title em{font-style:normal;color:var(--gold-light)}
+.hero-sub{text-align:center;font-size:14px;color:#cbd4e6;margin:0 auto 20px;max-width:320px;line-height:1.68}
+.hero-sub b{color:var(--gold-light);font-weight:600}
+.mode-list{display:flex;flex-direction:column;gap:12px}
+.mode-card{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:14px 15px;border-radius:18px;
+  border:1px solid rgba(196,154,69,.45);
+  background:linear-gradient(160deg,rgba(36,54,94,.88),rgba(19,30,54,.94));
+  color:var(--cream);cursor:pointer;
+  transition:transform .16s ease, border-color .2s ease, box-shadow .2s ease;
+  box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.mode-card:hover{border-color:var(--gold-light)}
+.mode-card:active{transform:scale(.98)}
+.mode-ico{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%, rgba(233,201,135,.3), rgba(196,154,69,.08));
+  border:1px solid rgba(196,154,69,.5)}
+.mode-ico svg{width:25px;height:25px;display:block}
+.mode-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mode-no{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--gold-light);line-height:1.3;letter-spacing:.01em}
+.mode-desc{font-size:12.5px;color:#c0cbe0;line-height:1.45}
+.mode-arrow{color:var(--gold);font-size:18px;flex:0 0 auto;line-height:1}
+.hero-note{text-align:center;font-size:11.5px;color:#8f9db8;margin:16px 0 0;letter-spacing:.02em}
+
+/* ===== 질문 ===== */
+.quiz-head{display:flex;align-items:center;gap:10px;padding-top:6px;min-height:38px}
+.back-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(196,154,69,.45);background:rgba(20,30,53,.7);color:var(--cream);font-size:17px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0}
+.quiz-step{font-size:12.5px;color:var(--gold-light);letter-spacing:.06em}
+.mode-pill{margin-left:auto;font-size:11.5px;padding:4px 11px;border-radius:999px;background:rgba(196,154,69,.14);border:1px solid rgba(196,154,69,.4);color:var(--gold-light);white-space:nowrap}
+.progress{height:3px;border-radius:999px;background:rgba(255,255,255,.1);margin:14px 0 30px;overflow:hidden}
+.progress span{display:block;height:100%;width:50%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .4s ease}
+.quiz-q{font-family:var(--serif);font-size:23px;line-height:1.42;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.quiz-sub{font-size:13px;color:#a9b5cd;margin:0 0 22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{font-size:14.5px;line-height:1.35;padding:15px 8px;border-radius:16px;border:1px solid rgba(196,154,69,.35);
+  background:rgba(26,40,70,.72);color:var(--cream);cursor:pointer;transition:all .16s ease;min-height:58px;
+  display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500}
+.chip:active{transform:scale(.97)}
+.chip.on{border-color:var(--gold-light);background:linear-gradient(160deg,#e2bd70,#c49a45);color:#141e35;font-weight:700;box-shadow:0 0 0 4px rgba(196,154,69,.22)}
+.quiz-hint{font-size:11.5px;color:#8390ab;margin:22px 0 0;text-align:center}
+
+/* ===== 카드 뽑기 ===== */
+.draw-title{font-family:var(--serif);font-size:21px;text-align:center;margin:16px 0 2px;font-weight:700;line-height:1.4;min-height:30px}
+.draw-sub{text-align:center;font-size:12.5px;color:#a9b5cd;margin:0 0 4px;min-height:19px}
+.draw-stage{--fan:92px;position:relative;height:250px;max-width:380px;margin:0 auto;perspective:900px}
+.card-slot{position:absolute;top:50%;left:50%;width:100px;height:150px;margin:-75px 0 0 -50px;padding:0;border:0;background:transparent;
+  cursor:pointer;perspective:800px;-webkit-perspective:800px;
+  transition:transform .5s cubic-bezier(.2,.8,.25,1), opacity .45s ease}
+.card-slot[data-pos="0"]{transform:translateX(calc(var(--fan) * -1)) rotate(-6deg)}
+.card-slot[data-pos="1"]{transform:translateY(-4px);z-index:2}
+.card-slot[data-pos="2"]{transform:translateX(var(--fan)) rotate(6deg)}
+.card-slot[data-pos].is-out{pointer-events:none;opacity:0}
+.card-slot[data-pos="0"].is-out{transform:translateX(calc(var(--fan) * -1 - 20px)) rotate(-14deg) scale(.86)}
+.card-slot[data-pos="1"].is-out{transform:translateY(26px) scale(.86)}
+.card-slot[data-pos="2"].is-out{transform:translateX(calc(var(--fan) + 20px)) rotate(14deg) scale(.86)}
+.card-slot[data-pos].is-picked{z-index:6;transform:translateX(0) translateY(-6px) scale(1.5)}
+.card-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transition:transform .82s cubic-bezier(.25,.7,.25,1)}
+.card-slot.is-flipped .card-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;display:block;border-radius:12px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 0 1px rgba(196,154,69,.35)}
+.card-face svg{display:block;width:100%;height:100%}
+.card-face.front{transform:rotateY(180deg)}
+.card-slot.is-picked .card-face{box-shadow:0 16px 36px rgba(0,0,0,.55), 0 0 28px rgba(233,201,135,.4)}
+
+@keyframes shufL{0%{transform:translateX(calc(var(--fan) * -1)) rotate(-6deg)}50%{transform:translateX(calc(var(--fan) * .15)) translateY(-12px) rotate(10deg) scale(1.05)}100%{transform:translateX(calc(var(--fan) * -1)) rotate(-6deg)}}
+@keyframes shufM{0%{transform:translateY(-4px)}50%{transform:translateX(calc(var(--fan) * -.78)) translateY(-4px) rotate(-13deg)}100%{transform:translateY(-4px)}}
+@keyframes shufR{0%{transform:translateX(var(--fan)) rotate(6deg)}50%{transform:translateX(calc(var(--fan) * -.15)) translateY(-12px) rotate(-10deg) scale(1.05)}100%{transform:translateX(var(--fan)) rotate(6deg)}}
+.draw-stage.shuffling .card-slot[data-pos="0"]{animation:shufL .82s cubic-bezier(.45,.05,.45,.95) both;cursor:default}
+.draw-stage.shuffling .card-slot[data-pos="1"]{animation:shufM .82s cubic-bezier(.45,.05,.45,.95) both;cursor:default}
+.draw-stage.shuffling .card-slot[data-pos="2"]{animation:shufR .82s cubic-bezier(.45,.05,.45,.95) both;cursor:default}
+
+.spark-layer{position:absolute;inset:0;pointer-events:none;z-index:8}
+.sp{position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px;width:16px;height:16px;line-height:16px;text-align:center;
+  font-size:var(--fs,14px);color:var(--gold-light);text-shadow:0 0 11px rgba(233,201,135,.9);
+  animation:sparkOut .98s ease-out var(--dl,0s) both}
+@keyframes sparkOut{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0deg)}14%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(var(--sc,1)) rotate(150deg)}}
+.flash-ring{position:absolute;left:50%;top:50%;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;
+  border:2px solid rgba(233,201,135,.85);opacity:0;animation:ringOut .95s ease-out both}
+@keyframes ringOut{0%{opacity:.9;transform:scale(.55)}100%{opacity:0;transform:scale(2.35)}}
+.draw-hint{text-align:center;font-size:12px;color:#8f9db8;margin:2px 0 0;min-height:18px;letter-spacing:.02em}
+
+/* ===== 결과 ===== */
+#resultWrap{margin-top:22px;scroll-margin-top:12px}
+#resultWrap[hidden]{display:none}
+#resultWrap.show{animation:resultIn .55s cubic-bezier(.2,.8,.25,1) both}
+@keyframes resultIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.result-paper{position:relative;overflow:hidden;color:var(--ink);border-radius:24px;padding:22px 20px 20px;
+  background:linear-gradient(168deg,#fcf9f2 0%,#f5eee0 100%);
+  box-shadow:0 20px 44px rgba(0,0,0,.45), 0 0 0 1px rgba(196,154,69,.4)}
+.result-paper::before{content:"";position:absolute;inset:8px;border:1px solid rgba(196,154,69,.38);border-radius:17px;pointer-events:none}
+.rp-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.rp-brand{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.04em;color:#1d2a45}
+.rp-brand b{color:var(--gold);font-weight:400;margin-right:4px}
+.rp-mode{font-size:10.5px;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:var(--navy);color:var(--gold-light);white-space:nowrap}
+.rp-hero{position:relative;display:flex;gap:15px;align-items:center}
+.rp-card{flex:0 0 124px;width:124px;border-radius:12px;overflow:hidden;transform:rotate(-2.5deg);
+  box-shadow:0 12px 24px rgba(20,30,53,.34), 0 0 0 1px rgba(196,154,69,.5)}
+.rp-card svg{display:block;width:100%;height:auto}
+.rp-hero-text{flex:1;min-width:0}
+.rp-num{font-size:11px;letter-spacing:.22em;color:#a67f33;font-family:Georgia,serif;line-height:1.2}
+.rp-name{font-family:var(--serif);font-weight:700;font-size:29px;line-height:1.16;margin:2px 0 0;color:var(--navy)}
+.rp-en{font-size:9.5px;letter-spacing:.17em;color:#8d7c5c;margin:2px 0 10px}
+.rp-gauge-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:5px}
+.rp-gauge-label{font-size:11px;color:#6a604b;letter-spacing:.01em}
+.rp-temp{font-family:Georgia,serif;font-weight:700;font-size:23px;color:var(--navy);line-height:1}
+.rp-temp small{font-size:12px;font-weight:400;color:#8d7c5c;margin-left:1px}
+.gauge-track{position:relative;height:10px;border-radius:999px;background:#e7dcc6;overflow:visible}
+.gauge-fill{position:relative;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#c49a45 0%,#e2b160 60%,#d99a86 100%);
+  transition:width 1.05s cubic-bezier(.2,.8,.25,1);min-width:14px}
+.gauge-fill::after{content:"";position:absolute;right:-2px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff8e6, #e9c987 62%, #c49a45);box-shadow:0 0 10px rgba(233,201,135,.9)}
+.gauge-note{font-size:10.5px;color:#7d7159;line-height:1.45;margin-top:8px}
+
+.rp-title{position:relative;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.45;margin:16px 0 0;color:var(--navy);letter-spacing:-.01em}
+.rp-picks{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 10px;font-size:10.5px;color:#82735a}
+.rp-picks b{font-weight:600;background:var(--navy);color:#f4e9d2;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.01em}
+.rp-flow{position:relative;font-size:13.5px;line-height:1.78;color:#2a3854;margin:0 0 4px}
+.rp-divider{position:relative;height:1px;margin:14px 0;background:linear-gradient(90deg,transparent,rgba(196,154,69,.65),transparent)}
+.rp-kw{position:relative}
+.rp-label{font-size:10.5px;letter-spacing:.08em;color:#96742e;font-weight:700;margin-bottom:7px}
+.rp-kw-list{display:flex;flex-wrap:wrap;gap:6px}
+.kw{background:var(--navy);color:#f4e9d2;font-size:12px;padding:5px 11px;border-radius:999px;line-height:1.3;letter-spacing:.01em}
+.rp-tip{position:relative;background:rgba(196,154,69,.13);border:1px solid rgba(196,154,69,.45);border-radius:14px;padding:12px 14px;margin-top:14px}
+.rp-tip-label{font-size:10.5px;letter-spacing:.06em;color:#94702a;font-weight:700;margin-bottom:3px}
+.rp-tip p{margin:0;font-size:13px;line-height:1.68;color:#2a3854}
+.rp-actions{position:relative;display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  border-radius:14px;padding:13px 6px;cursor:pointer;border:1.5px solid var(--navy);transition:transform .14s ease, opacity .2s ease;line-height:1.25}
+.btn:active{transform:scale(.97)}
+.btn svg{width:15px;height:15px;flex:0 0 auto}
+.btn-primary{flex:1.75;background:var(--navy);color:var(--gold-light);font-size:12.5px}
+.btn-ghost{background:transparent;color:var(--navy)}
+.fallback-copy{display:none;width:100%;margin-top:10px;border-radius:12px;border:1px solid rgba(196,154,69,.6);background:#fffdf8;
+  color:var(--ink);font-family:inherit;font-size:12.5px;line-height:1.55;padding:10px;resize:none}
+.rp-note{position:relative;font-size:10.5px;line-height:1.55;color:#7e7867;margin:14px 0 0}
+.reset-link{display:block;margin:14px auto 0;background:none;border:none;color:#8e9db9;font-size:11.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px}
+
+/* ===== CTA & 고지 ===== */
+.cta-box{position:relative;overflow:hidden;margin-top:18px;border-radius:22px;padding:20px 18px 18px;text-align:center;
+  background:linear-gradient(160deg,#1d2e52 0%,#111b33 100%);border:1px solid rgba(196,154,69,.55);
+  box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.cta-kicker{font-size:10.5px;letter-spacing:.16em;color:var(--gold-light);margin-bottom:6px}
+.cta-title{font-family:var(--serif);font-weight:700;font-size:18.5px;line-height:1.42;margin:0 0 7px;color:var(--cream);letter-spacing:-.01em}
+.cta-desc{font-size:12px;color:#b6c2d9;margin:0 0 15px;line-height:1.62}
+.cta-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:15px 12px;border-radius:15px;
+  background:linear-gradient(160deg,#e9c47e 0%,#c49a45 100%);color:#141e35;font-weight:800;font-size:15px;letter-spacing:-.01em;
+  text-decoration:none;box-shadow:0 8px 22px rgba(196,154,69,.32);transition:transform .14s ease}
+.cta-btn:active{transform:scale(.98)}
+.cta-btn.shake{animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cta-note{font-size:11px;color:#8f9db8;margin:10px 0 0;line-height:1.5}
+.notice{margin:14px 2px 0;font-size:11px;color:#8693ad;line-height:1.62;text-align:center}
+.site-foot{margin-top:28px;text-align:center;font-size:10.5px;color:#5d6a84;letter-spacing:.06em}
+
+/* ===== 토스트 ===== */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom, 0px));transform:translate(-50%,16px);
+  background:#fbf6ea;color:#141e35;font-size:13px;font-weight:600;padding:12px 18px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+  z-index:50;max-width:calc(100vw - 36px);text-align:center;line-height:1.42}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:359px){
+  .draw-stage{--fan:76px}
+  .card-slot{width:92px;height:138px;margin:-69px 0 0 -46px}
+  .app{padding-left:16px;padding-right:16px}
+  .rp-name{font-size:25px}
+  .rp-card{flex-basis:106px;width:106px}
+}
+@media (prefers-reduced-motion: reduce){
+  .sky i{animation:none;opacity:.5}
+  .screen.active,#resultWrap.show{animation:none}
+  .card-inner{transition-duration:.25s}
+  .draw-stage.shuffling .card-slot{animation:none}
+  .sp,.flash-ring{display:none}
+  .gauge-fill{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><span class="bstar" aria-hidden="true">✦</span>사주와별</div>
+    <span class="badge-free">무료 미니 테스트</span>
+  </header>
+
+  <!-- ========== 1. 인트로 ========== -->
+  <section id="screen-intro" class="screen active" aria-labelledby="heroTitle">
+    <svg class="hero-arch" viewBox="0 0 200 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="archSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a3e6d"/><stop offset=".5" stop-color="#1a2850"/><stop offset="1" stop-color="#101a36"/>
+        </linearGradient>
+        <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#efd08f"/><stop offset="1" stop-color="#b98d38"/>
+        </linearGradient>
+        <radialGradient id="archMoonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#e9c987" stop-opacity=".5"/><stop offset="1" stop-color="#e9c987" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="archMoonMask"><rect x="0" y="0" width="200" height="270" fill="#fff"/><circle cx="113" cy="72" r="21" fill="#000"/></mask>
+        <clipPath id="archClip"><path d="M28 270 V96 A72 72 0 0 1 172 96 V270 Z"/></clipPath>
+      </defs>
+      <path d="M28 270 V96 A72 72 0 0 1 172 96 V270 Z" fill="url(#archSky)"/>
+      <g clip-path="url(#archClip)">
+        <circle cx="52" cy="182" r=".8" fill="#fff" opacity=".8"/><circle cx="72" cy="120" r=".9" fill="#fff" opacity=".65"/>
+        <circle cx="142" cy="96" r=".8" fill="#fff" opacity=".8"/><circle cx="154" cy="150" r=".9" fill="#fff" opacity=".7"/>
+        <circle cx="120" cy="52" r=".9" fill="#fff" opacity=".8"/><circle cx="74" cy="62" r=".7" fill="#fff" opacity=".6"/>
+        <circle cx="160" cy="222" r=".8" fill="#fff" opacity=".6"/><circle cx="44" cy="236" r=".9" fill="#fff" opacity=".55"/>
+        <circle cx="132" cy="250" r=".7" fill="#fff" opacity=".5"/><circle cx="92" cy="104" r=".7" fill="#fff" opacity=".6"/>
+        <circle cx="150" cy="186" r=".7" fill="#fff" opacity=".7"/><circle cx="64" cy="152" r=".7" fill="#fff" opacity=".5"/>
+        <circle cx="110" cy="238" r=".8" fill="#e9c987" opacity=".8"/><circle cx="38" cy="110" r=".7" fill="#e9c987" opacity=".7"/>
+        <circle cx="100" cy="70" r="46" fill="url(#archMoonGlow)"/>
+        <circle cx="93" cy="70" r="23" fill="#f0d493" mask="url(#archMoonMask)"/>
+        <polyline points="62,232 80,200 100,212 118,178 142,160 132,124" fill="none" stroke="#c49a45" stroke-width="1.3" stroke-opacity=".85"/>
+        <g fill="#f4e2b8">
+          <circle cx="62" cy="232" r="2.6"/><circle cx="80" cy="200" r="2.4"/><circle cx="100" cy="212" r="2.5"/>
+          <circle cx="118" cy="178" r="2.6"/><circle cx="142" cy="160" r="2.4"/><circle cx="132" cy="124" r="3"/>
+        </g>
+        <g fill="#e9c987" opacity=".28">
+          <circle cx="62" cy="232" r="7"/><circle cx="80" cy="200" r="6"/><circle cx="100" cy="212" r="6"/>
+          <circle cx="118" cy="178" r="7"/><circle cx="142" cy="160" r="6"/><circle cx="132" cy="124" r="8"/>
+        </g>
+        <path d="M132 110 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8z" fill="#f4e2b8"/>
+        <path d="M60 88 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z" fill="#e9c987" opacity=".85"/>
+        <path d="M156 204 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z" fill="#e9c987" opacity=".8"/>
+      </g>
+      <path d="M28 270 V96 A72 72 0 0 1 172 96 V270" fill="none" stroke="url(#archGold)" stroke-width="2.4"/>
+      <path d="M36 270 V100 A64 64 0 0 1 164 100 V270" fill="none" stroke="#c49a45" stroke-opacity=".45" stroke-width="1"/>
+    </svg>
+
+    <h1 class="hero-title" id="heroTitle">지금 내 연애·재회 흐름,<br><em>카드로 1분 확인</em></h1>
+    <p class="hero-sub">질문 <b>2개</b>, 카드 3장 중 <b>마음에 끌리는 한 장</b>만 뒤집으면 끝나요.<br>생년월일도, 로그인도 필요 없어요.</p>
+
+    <div class="mode-list" role="group" aria-label="테스트 모드 선택">
+      <button type="button" class="mode-card" data-mode="reunion">
+        <span class="mode-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e9c987" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="rgba(233,201,135,.25)"/>
+            <path d="M17 5.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#e9c987" stroke="none"/>
+          </svg>
+        </span>
+        <span class="mode-text">
+          <span class="mode-no">① 재회 · 속마음</span>
+          <span class="mode-desc">헤어진 그 사람의 마음과 다시 이어질 타이밍</span>
+        </span>
+        <span class="mode-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button type="button" class="mode-card" data-mode="love2027">
+        <span class="mode-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e9c987" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z" fill="rgba(233,201,135,.25)"/>
+            <path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#e9c987" stroke="none"/>
+          </svg>
+        </span>
+        <span class="mode-text">
+          <span class="mode-no">② 2027 연애 · 인연</span>
+          <span class="mode-desc">다가오는 한 해, 나에게 닿을 인연의 결</span>
+        </span>
+        <span class="mode-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <p class="hero-note">✦ 재미로 보는 무료 테스트 · 1분이면 끝나요 ✦</p>
+  </section>
+
+  <!-- ========== 2. 질문 ========== -->
+  <section id="screen-quiz" class="screen" aria-labelledby="quizQ">
+    <div class="quiz-head">
+      <button type="button" class="back-btn" id="quizBack" aria-label="뒤로 가기">←</button>
+      <span class="quiz-step" id="quizStep">1 / 2</span>
+      <span class="mode-pill" id="quizModePill">재회 · 속마음</span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="quizProgressBar"></span></div>
+    <h2 class="quiz-q" id="quizQ">질문</h2>
+    <p class="quiz-sub" id="quizSub"></p>
+    <div class="chips" id="quizChips" role="group" aria-label="답 고르기"></div>
+    <p class="quiz-hint">정답은 없어요. 지금 마음에 가까운 쪽을 골라 주세요.</p>
+  </section>
+
+  <!-- ========== 3. 카드 뽑기 + 결과 ========== -->
+  <section id="screen-draw" class="screen" aria-labelledby="drawTitle">
+    <div class="quiz-head">
+      <button type="button" class="back-btn" id="drawBack" aria-label="질문으로 돌아가기">←</button>
+      <span class="mode-pill" id="drawModePill">재회 · 속마음</span>
+    </div>
+    <h2 class="draw-title" id="drawTitle">카드를 섞고 있어요…</h2>
+    <p class="draw-sub" id="drawSub">잠깐만 기다려 주세요 ✦</p>
+    <div class="draw-stage" id="drawStage" aria-live="polite"></div>
+    <p class="draw-hint" id="drawHint">카드를 누르면 뒤집혀요</p>
+
+    <div id="resultWrap" hidden>
+      <article class="result-paper" aria-label="카드 뽑기 결과">
+        <div class="rp-top">
+          <span class="rp-brand"><b>✦</b>사주와별</span>
+          <span class="rp-mode" id="rModeTag">재회 · 속마음</span>
+        </div>
+
+        <div class="rp-hero">
+          <div class="rp-card" id="rCardSvg" aria-hidden="true"></div>
+          <div class="rp-hero-text">
+            <div class="rp-num" id="rNum">XVII</div>
+            <div class="rp-name" id="rName">별</div>
+            <div class="rp-en" id="rEn">THE STAR</div>
+            <div class="rp-gauge">
+              <div class="rp-gauge-head">
+                <span class="rp-gauge-label" id="rGaugeLabel">재회 흐름 온도</span>
+                <span class="rp-temp"><span id="rTempNum">0</span><small>%</small></span>
+              </div>
+              <div class="gauge-track" role="img" aria-label="흐름 온도 게이지"><div class="gauge-fill" id="rGaugeFill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="rp-title" id="rTitle">「한 줄 운세 타이틀」</h3>
+        <div class="rp-gauge-note gauge-note" id="rGaugeNote" style="margin-top:6px"></div>
+        <div class="rp-picks" id="rPicks"></div>
+        <p class="rp-flow" id="rFlow"></p>
+
+        <div class="rp-divider" aria-hidden="true"></div>
+
+        <div class="rp-kw">
+          <div class="rp-label" id="rKeywordsLabel">상대 성향 키워드</div>
+          <div class="rp-kw-list" id="rKeywords"></div>
+        </div>
+
+        <div class="rp-tip">
+          <div class="rp-tip-label">✦ 이번 달 행동 팁</div>
+          <p id="rTip"></p>
+        </div>
+
+        <div class="rp-actions">
+          <button type="button" class="btn btn-primary" id="btnCopy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span id="btnCopyText">내 결과 문구 복사하기</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btnAgain">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
+            다시 뽑기
+          </button>
+        </div>
+        <textarea class="fallback-copy" id="copyFallback" readonly rows="7" aria-label="복사용 결과 문구"></textarea>
+
+        <p class="rp-note">재미로 보는 무료 미니 테스트예요. 결과는 미래를 단정하지 않는 참고용 힌트입니다.</p>
+      </article>
+
+      <button type="button" class="reset-link" id="btnRestart">처음부터 다시 하기 · 모드 바꾸기</button>
+
+      <div class="cta-box">
+        <div class="cta-kicker">사주와별 · 크몽 리포트</div>
+        <h3 class="cta-title">더 깊은 내 사주·점성술 &amp; 타로 리포트가 궁금하다면?</h3>
+        <p class="cta-desc">생년월일과 태어난 시간을 반영해 직접 작성하는 맞춤 PDF 리포트예요. 사주 × 점성술 교차 리포트로 2027년 흐름까지 볼 수 있어요.</p>
+        <a class="cta-btn" id="ctaBtn" href="#">사주와별 상세 리포트 보기 <span aria-hidden="true">→</span></a>
+        <p class="cta-note" id="ctaNote">크몽 심사 완료 후 링크가 연결됩니다 · 지금은 준비 중이에요</p>
+      </div>
+
+      <p class="notice">재미로 보는 무료 미니 테스트입니다. 실제 사주·점성술·타로 리포트는 크몽 '사주와별'에서 생년월일·시간을 반영해 작성합니다.</p>
+    </div>
+  </section>
+
+  <footer class="site-foot">✦ 사주와별 · 2027 연애·재회 카드 뽑기</footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================================
+     ★ 크몽 '사주와별' 상품 링크 ★
+     크몽 심사·승인이 끝나면 아래 "https://..." 부분만 실제 상품 주소로 바꾸면 돼요.
+     (예: const KMONG_URL = "https://kmong.com/gig/991876";)
+     - 지금은 "#" 이라서 결과 화면의 버튼을 누르면 "준비 중" 안내가 떠요.
+     - 주소를 넣는 순간 버튼이 새 창으로 크몽 상품을 여는 링크로 자동 전환돼요.
+     ===================================================================== */
+  const KMONG_URL = "https://kmong.com/gig/992164";
+
+  /* ---------------------------------------------------------------------
+     기본 도우미
+  --------------------------------------------------------------------- */
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function rng(seed){
+    var a = seed >>> 0;
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function randInt(max){
+    if(window.crypto && window.crypto.getRandomValues){
+      var arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return arr[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
+  /* ---------------------------------------------------------------------
+     SVG 카드 아트 도우미
+  --------------------------------------------------------------------- */
+  var GOLD = '#c49a45', GOLD_L = '#e9c987', CREAM = '#faf6ee';
+  var SVG_SERIF = "Georgia, 'Noto Serif CJK KR', 'Noto Serif KR', serif";
+
+  function spark(x, y, r, fill, op){
+    return '<path d="M' + x + ' ' + (y - r) + ' Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y +
+      ' Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) +
+      ' Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y +
+      ' Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + ' Z" fill="' + (fill || GOLD_L) + '" opacity="' + (op == null ? .9 : op) + '"/>';
+  }
+
+  function starDust(seed){
+    var r = rng(seed), out = '', i, x, y, s, o, col;
+    for(i = 0; i < 24; i++){
+      x = 16 + r() * 168; y = 24 + r() * 252; s = 0.45 + r() * 1.15; o = 0.22 + r() * 0.55;
+      col = r() < 0.3 ? GOLD_L : '#ffffff';
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + s.toFixed(2) + '" fill="' + col + '" opacity="' + o.toFixed(2) + '"/>';
+    }
+    out += spark(38 + r() * 16, 52 + r() * 26, 3, GOLD_L, .7);
+    out += spark(148 + r() * 12, 232 + r() * 26, 3, GOLD_L, .7);
+    return out;
+  }
+
+  /* 카드 앞면 모티프 (200 x 300 좌표계, 중심 100,150) */
+  var MOTIF = {
+    star: function(tone){
+      return '<circle cx="100" cy="150" r="50" fill="none" stroke="' + GOLD + '" stroke-width="1" stroke-opacity=".4" stroke-dasharray="2 6"/>' +
+        '<path d="M100 100 L110 140 L150 150 L110 160 L100 200 L90 160 L50 150 L90 140 Z" fill="' + GOLD_L + '"/>' +
+        '<path d="M100 122 L106 144 L128 150 L106 156 L100 178 L94 156 L72 150 L94 144 Z" fill="#fffaf0" opacity=".92"/>' +
+        spark(62, 104, 5, GOLD_L, .85) + spark(140, 108, 4, GOLD_L, .8) + spark(64, 198, 3.6, GOLD_L, .7) + spark(138, 196, 5, GOLD_L, .8);
+    },
+    moon: function(tone){
+      return '<circle cx="100" cy="150" r="46" fill="none" stroke="' + GOLD + '" stroke-width="1" stroke-opacity=".35"/>' +
+        '<circle cx="100" cy="150" r="44" fill="' + tone + '" opacity=".16"/>' +
+        '<circle cx="93" cy="148" r="40" fill="' + GOLD_L + '" mask="url(#mooncut)"/>' +
+        spark(128, 114, 6, GOLD_L, .95) + spark(134, 190, 3.6, GOLD_L, .8) + spark(72, 108, 3.6, GOLD_L, .7) + spark(60, 196, 4.4, GOLD_L, .8);
+    },
+    lovers: function(tone){
+      return '<circle cx="82" cy="150" r="25" fill="none" stroke="' + GOLD_L + '" stroke-width="2.4"/>' +
+        '<circle cx="118" cy="150" r="25" fill="none" stroke="' + tone + '" stroke-width="2.4"/>' +
+        '<path d="M100 188 C82 173 68 161 68 143 C68 127 85 120 100 134 C115 120 132 127 132 143 C132 161 118 173 100 188 Z" fill="' + tone + '" opacity=".28" stroke="' + GOLD_L + '" stroke-width="1.6"/>' +
+        spark(100, 150, 9, GOLD_L, .95) + spark(100, 150, 3.4, '#fffaf0', .95) +
+        spark(62, 100, 4, GOLD_L, .8) + spark(140, 198, 4, GOLD_L, .8);
+    },
+    sun: function(tone){
+      var rays = '', i, a, r1, r2, x1, y1, x2, y2;
+      for(i = 0; i < 12; i++){
+        a = i * Math.PI / 6; r1 = 34; r2 = (i % 2 === 0) ? 50 : 43;
+        x1 = 100 + Math.cos(a) * r1; y1 = 148 + Math.sin(a) * r1;
+        x2 = 100 + Math.cos(a) * r2; y2 = 148 + Math.sin(a) * r2;
+        rays += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + GOLD_L + '" stroke-width="2" stroke-linecap="round" stroke-opacity=".9"/>';
+      }
+      return rays +
+        '<circle cx="100" cy="148" r="26" fill="' + GOLD_L + '"/>' +
+        '<circle cx="100" cy="148" r="18" fill="#fff6dc" opacity=".7"/>' +
+        '<path d="M46 208 Q100 192 154 208" fill="none" stroke="' + GOLD + '" stroke-width="1.2" stroke-opacity=".5"/>' +
+        '<path d="M58 218 Q100 205 142 218" fill="none" stroke="' + GOLD + '" stroke-width="1" stroke-opacity=".3"/>';
+    },
+    constellation: function(tone){
+      var pts = [[58, 204], [78, 174], [97, 186], [112, 154], [132, 140], [146, 110], [116, 98]];
+      var line = pts.map(function(p){ return p[0] + ',' + p[1]; }).join(' ');
+      var dots = '', glow = '', i;
+      for(i = 0; i < pts.length; i++){
+        dots += '<circle cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="3" fill="#f6e7bf"/>';
+        glow += '<circle cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="8" fill="' + GOLD_L + '" opacity=".2"/>';
+      }
+      return '<polyline points="' + line + '" fill="none" stroke="' + GOLD + '" stroke-width="1.4" stroke-opacity=".85"/>' + glow + dots +
+        '<line x1="112" y1="154" x2="84" y2="126" stroke="' + GOLD + '" stroke-width="1" stroke-opacity=".5"/>' +
+        '<circle cx="84" cy="126" r="2.4" fill="#f6e7bf"/><circle cx="84" cy="126" r="6" fill="' + GOLD_L + '" opacity=".2"/>' +
+        spark(146, 110, 7, GOLD_L, .95);
+    },
+    door: function(tone){
+      return '<circle cx="100" cy="166" r="56" fill="' + tone + '" opacity=".2"/>' +
+        '<path d="M72 212 V132 A28 28 0 0 1 128 132 V212 Z" fill="' + GOLD_L + '" opacity=".85"/>' +
+        '<path d="M84 212 V140 A16 16 0 0 1 116 140 V212 Z" fill="#fff8e8" opacity=".8"/>' +
+        '<path d="M100 146 L104 158 L116 162 L104 166 L100 178 L96 166 L84 162 L96 158 Z" fill="' + tone + '"/>' +
+        '<path d="M60 222 H140" stroke="' + GOLD_L + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M68 231 H132" stroke="' + GOLD + '" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round"/>' +
+        spark(100, 100, 6, GOLD_L, .9) + spark(62, 122, 3.4, GOLD_L, .7) + spark(140, 128, 4, GOLD_L, .75);
+    },
+    letter: function(tone){
+      return '<rect x="60" y="126" width="80" height="52" rx="5" fill="' + tone + '" opacity=".14" stroke="' + GOLD_L + '" stroke-width="2"/>' +
+        '<path d="M61 129 L100 160 L139 129" fill="none" stroke="' + GOLD_L + '" stroke-width="2" stroke-linejoin="round"/>' +
+        '<circle cx="100" cy="160" r="9" fill="' + tone + '"/>' +
+        '<circle cx="100" cy="160" r="3.4" fill="#fff4dc" opacity=".9"/>' +
+        '<path d="M84 190 H116" stroke="' + GOLD + '" stroke-width="1.2" stroke-opacity=".5" stroke-linecap="round"/>' +
+        spark(100, 102, 7, GOLD_L, .95) + spark(64, 196, 3.4, GOLD_L, .7) + spark(138, 196, 4, GOLD_L, .75);
+    },
+    lantern: function(tone){
+      return '<path d="M84 106 Q100 82 116 106" fill="none" stroke="' + GOLD_L + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<rect x="80" y="104" width="40" height="78" rx="13" fill="' + tone + '" opacity=".26" stroke="' + GOLD_L + '" stroke-width="2"/>' +
+        '<path d="M100 126 C109 139 109 151 100 160 C91 151 91 139 100 126 Z" fill="' + GOLD_L + '"/>' +
+        '<path d="M100 142 C104 148 104 153 100 157 C96 153 96 148 100 142 Z" fill="#fff8e8"/>' +
+        '<rect x="74" y="97" width="52" height="8" rx="3" fill="' + GOLD_L + '"/>' +
+        '<rect x="74" y="180" width="52" height="8" rx="3" fill="' + GOLD_L + '"/>' +
+        spark(100, 208, 5, GOLD_L, .85) + spark(58, 140, 4, GOLD_L, .7) + spark(142, 132, 3.4, GOLD_L, .7);
+    },
+    butterfly: function(tone){
+      var wing = '<path d="M100 142 C84 112 52 110 56 142 C59 158 80 160 100 152 Z" fill="' + tone + '" opacity=".55" stroke="' + GOLD_L + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="M100 154 C84 162 70 178 84 186 C95 190 100 174 100 162 Z" fill="' + GOLD_L + '" opacity=".45" stroke="' + GOLD_L + '" stroke-width="1.5" stroke-linejoin="round"/>';
+      return '<g>' + wing + '</g><g transform="translate(200 0) scale(-1 1)">' + wing + '</g>' +
+        '<path d="M100 126 V182" stroke="' + GOLD_L + '" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M100 128 Q96 112 88 106" fill="none" stroke="' + GOLD_L + '" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="M100 128 Q104 112 112 106" fill="none" stroke="' + GOLD_L + '" stroke-width="1.4" stroke-linecap="round"/>' +
+        spark(100, 100, 5.5, GOLD_L, .9) + spark(60, 200, 3.6, GOLD_L, .7) + spark(140, 200, 4.4, GOLD_L, .75);
+    },
+    seed: function(tone){
+      return '<path d="M50 212 Q100 196 150 212" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-opacity=".55"/>' +
+        '<path d="M100 206 C100 188 98 172 100 154" fill="none" stroke="' + GOLD_L + '" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<path d="M100 178 C82 176 69 162 71 147 C88 149 100 161 100 178 Z" fill="' + tone + '" opacity=".7" stroke="' + GOLD_L + '" stroke-width="1.4"/>' +
+        '<path d="M100 168 C116 164 129 150 127 135 C112 139 100 151 100 168 Z" fill="' + GOLD_L + '" opacity=".8"/>' +
+        spark(100, 110, 7.5, GOLD_L, .95) + spark(66, 116, 3.6, GOLD_L, .7) + spark(140, 104, 4.4, GOLD_L, .8) + spark(136, 186, 3.2, GOLD_L, .65);
+    },
+    thread: function(tone){
+      return '<path d="M56 206 C86 198 68 168 100 158 C132 148 108 122 144 102" fill="none" stroke="' + tone + '" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<path d="M56 206 C86 198 68 168 100 158 C132 148 108 122 144 102" fill="none" stroke="' + GOLD_L + '" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 7" opacity=".85"/>' +
+        '<circle cx="100" cy="158" r="7" fill="none" stroke="' + GOLD_L + '" stroke-width="2"/>' +
+        spark(56, 206, 8, GOLD_L, .95) + spark(144, 102, 8, GOLD_L, .95) + spark(144, 102, 3, '#fffaf0', .95) +
+        spark(120, 190, 3.4, GOLD_L, .7) + spark(74, 122, 3.4, GOLD_L, .7);
+    },
+    boat: function(tone){
+      return '<path d="M46 214 Q60 205 74 214 T102 214 T130 214 T158 214" fill="none" stroke="' + GOLD + '" stroke-width="1.5" stroke-opacity=".6" stroke-linecap="round"/>' +
+        '<path d="M52 228 Q68 221 84 228 T116 228 T148 228" fill="none" stroke="' + GOLD + '" stroke-width="1.2" stroke-opacity=".35" stroke-linecap="round"/>' +
+        '<path d="M68 192 Q100 210 132 192 L123 179 H77 Z" fill="' + GOLD_L + '"/>' +
+        '<path d="M100 179 V112" stroke="' + GOLD_L + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M103 174 V122 L131 168 Z" fill="' + CREAM + '" opacity=".92"/>' +
+        '<path d="M97 168 V132 L76 164 Z" fill="' + GOLD_L + '" opacity=".72"/>' +
+        spark(144, 108, 6, GOLD_L, .95) + spark(60, 122, 3.6, GOLD_L, .7);
+    }
+  };
+
+  /* 카드 12장 (메이저 아르카나 감성의 아스트로-타로 커스텀 덱) */
+  var DECK = [
+    { id:'star', num:'XVII', ko:'별', en:'THE STAR', tone:'#e8c47a', seed:17,
+      reunion:{ title:'천천히, 다시 빛을 찾는 사이',
+        desc:'지금 두 사람 사이엔 아직 꺼지지 않은 작은 빛이 있어요. 다만 그 빛은 서로를 다그칠 때가 아니라, 한 걸음 물러서서 각자의 하루를 잘 보낼 때 더 또렷해지는 카드예요.',
+        kw:['다정하지만 느린','겉으로는 쿨한','진심을 아끼는'], tip:'잘 지내고 있다는 가벼운 안부 한 줄을, 부담 없는 날에 보내보세요.', temp:70 },
+      love2027:{ title:'별처럼, 내 자리에서 반짝이는 2027',
+        desc:'2027년의 사랑운은 나를 잘 아는 사람에게서 열리는 결이에요. 스스로 빛나는 시간을 갖는 만큼, 같은 온도의 사람이 눈에 들어와요.',
+        kw:['솔직한','자기 세계가 단단한','천천히 다가오는'], tip:'이번 달엔 좋아하는 걸 함께 나눌 수 있는 모임이나 공간에 한 번 가보세요.', temp:74 } },
+
+    { id:'moon', num:'XVIII', ko:'달', en:'THE MOON', tone:'#b3a4e0', seed:18,
+      reunion:{ title:'안개 같은 마음, 조금씩 윤곽이 보여요',
+        desc:'상대의 속마음은 아직 달빛처럼 흐릿하게만 보여요. 지금은 추측으로 마음을 정하기보다, 확인되지 않은 생각은 잠시 내려놓는 게 카드의 뜻이에요.',
+        kw:['생각이 많은','혼자 정리하는','표현이 느린'], tip:'그 사람의 말과 행동을 하나씩만 지켜보고, 결론은 천천히 내려도 늦지 않아요.', temp:58 },
+      love2027:{ title:'달이 차듯, 서서히 가까워지는 인연',
+        desc:'2027년엔 첫인상보다 대화를 나누며 알아가는 느린 인연이 잘 맞아요. 서두르지 않는 만남일수록 오래 남는 카드예요.',
+        kw:['조용한데 다정한','속이 깊은','새벽 감성이 있는'], tip:'이번 달엔 빠른 약속보다 산책이나 차 한 잔처럼 편한 자리에서 대화를 나눠보세요.', temp:62 } },
+
+    { id:'lovers', num:'VI', ko:'연인', en:'THE LOVERS', tone:'#e2a5a5', seed:6,
+      reunion:{ title:'두 마음이 같은 곳을 보고 있는지',
+        desc:'이 카드는 감정의 크기보다 “같은 방향을 보고 있는지”를 물어요. 서로가 원하는 관계의 모양을 솔직하게 말할 때 실마리가 풀려요.',
+        kw:['결정을 미루는','감정이 솔직한','관계를 소중히 여기는'], tip:'다시 이어지고 싶다면 “어떤 관계였으면 좋겠는지”를 한 문장으로 정리해 둬요.', temp:66 },
+      love2027:{ title:'두 사람이 같은 방향을 보는 2027',
+        desc:'2027년의 연애운은 이끄는 사람보다 함께 방향을 정하는 사람과 열려요. 서로의 속도가 다를 때 어떻게 맞출지가 핵심 키예요.',
+        kw:['취향이 분명한','함께 결정을 잘하는','표현을 아끼지 않는'], tip:'이번 달엔 처음 보는 사람과 “요즘 빠져 있는 것”을 하나씩 주고받아 보세요.', temp:78 } },
+
+    { id:'sun', num:'XIX', ko:'태양', en:'THE SUN', tone:'#e8b84a', seed:19,
+      reunion:{ title:'볕이 드는 자리, 솔직함이 통하는 때',
+        desc:'지금은 가벼운 웃음과 솔직한 한마디가 얼어붙은 공기를 녹이기 좋은 때예요. 다만 답을 재촉하지 않을 때 햇볕처럼 자연스럽게 스며들어요.',
+        kw:['표현이 리드하는','유쾌한','감정이 밝은'], tip:'이번 달엔 웃어 넘길 수 있는 가벼운 이야기거리로 말을 걸어보세요.', temp:76 },
+      love2027:{ title:'햇살처럼 맑게 걸어오는 2027',
+        desc:'2027년의 연애운은 밝고 활기찬 자리에서 열리는 결이에요. 웃음이 많은 사람일수록 좋은 인연을 부르는 한 해예요.',
+        kw:['활발한','여행을 좋아하는','표현이 적극적인'], tip:'이번 달엔 낯을 가리지 말고 모임에서 먼저 인사하고 한마디 더 나눠보세요.', temp:82 } },
+
+    { id:'constellation', num:'✦', ko:'별자리', en:'THE CONSTELLATION', tone:'#8fb7e0', seed:21,
+      reunion:{ title:'점과 점이 이어진 자리, 반복되는 패턴',
+        desc:'두 사람 사이에는 반복되는 흐름이 있어요. 다가가고, 멀어지고, 다시 그리워하는 그 고리에서 벗어나려면 늘 하던 방식 말고 한 가지를 바꿔보는 게 카드의 힌트예요.',
+        kw:['반복되는 패턴을 아는','습관처럼 그리워하는','자존심이 센'], tip:'이번 달엔 이전과 다른 시간대, 다른 방법으로 한 번만 연락해 보세요.', temp:60 },
+      love2027:{ title:'별자리의 주인공처럼, 내 동선에 있는 인연',
+        desc:'2027년의 인연은 먼 곳보다 이미 내 취향과 동선이 닿아 있는 곳에서 이어지기 쉬워요. 좋아하는 것의 지도를 그려보면 만날 자리가 보여요.',
+        kw:['취향이 겹치는','동네·취미가 가까운','꾸준히 연락하는'], tip:'이번 달엔 내 취향이 담긴 장소에 두 번 이상 가보세요. 같은 얼굴이 보이기 시작해요.', temp:70 } },
+
+    { id:'door', num:'IX', ko:'아치문', en:'THE ARCHED DOOR', tone:'#c9a86a', seed:9,
+      reunion:{ title:'문은 열려 있어요, 두드릴 손은 가볍게',
+        desc:'이 카드는 다시 열릴 수 있는 문을 그려요. 문을 두드리되, 상대가 문을 열지 않을 때는 그 앞에서 오래 기다리지 않아도 괜찮다는 것도 함께 담고 있어요.',
+        kw:['경계가 분명한','천천히 마음 여는','책임감 있는'], tip:'이번 달엔 상대의 경계를 존중하면서, 가벼운 안부 한 번으로 문을 톡톡 두드려 보세요.', temp:56 },
+      love2027:{ title:'새 문이 열리는 자리는 뜻밖의 곳',
+        desc:'2027년의 연애운은 익숙한 틀 밖에서 움직임이 열려요. 새로운 배움, 새로운 공간이 만남의 입구가 되는 해예요.',
+        kw:['새로운 시작을 좋아하는','계획적인','도전 정신이 있는'], tip:'이번 달엔 배워보고 싶었던 클래스나 모임에 한 번 등록해 보세요.', temp:72 } },
+
+    { id:'letter', num:'VII', ko:'편지', en:'THE LETTER', tone:'#e0c29a', seed:7,
+      reunion:{ title:'보내지 못한 한 마디, 오래 품은 마음',
+        desc:'전하지 못한 말이 마음 한켠에 남아 있는 카드예요. 그 말은 꼭 보내야 하는 게 아니라, 내가 어떤 마음이었는지 먼저 정리해 두면 충분해요.',
+        kw:['표현이 서툰','오래 마음에 담아두는','편지처럼 담백한'], tip:'이번 달엔 하고 싶은 말을 먼저 메모에 적어보고, 남길 말 한 줄만 골라 보내요.', temp:62 },
+      love2027:{ title:'한 줄의 메시지가 인연을 부르는 2027',
+        desc:'2027년엔 문자·메시지처럼 가벼운 말결에서 인연이 시작되기 쉬워요. 짧고 다정한 한 줄이 잘 통하는 해예요.',
+        kw:['글로 마음 전하는','답장이 다정한','표현이 섬세한'], tip:'이번 달엔 답장을 미루지 말고, 궁금한 사람에게 먼저 안부를 한 줄 보내보세요.', temp:68 } },
+
+    { id:'lantern', num:'X', ko:'등불', en:'THE LANTERN', tone:'#f0b866', seed:10,
+      reunion:{ title:'어둠 속에 내가 먼저 켜는 작은 등불',
+        desc:'이 카드는 누가 먼저 마음을 내미는가를 그려요. 지금의 어둠은 오래가지 않아요. 밝게 빛나는 내가 그 사람에게도 길이 될 수 있어요.',
+        kw:['관심은 많지만 조심스러운','밝은 기운으로 기억되는','자존심과 다정함 사이'], tip:'이번 달엔 누구에게나 따뜻하게 대하듯, 그 사람에게도 편안한 얼굴로 인사해 보세요.', temp:64 },
+      love2027:{ title:'내가 켜는 등불에 모여드는 인연',
+        desc:'2027년의 인연은 내가 먼저 분위기를 밝히는 자리에서 잘 열려요. 나의 다정함과 유머가 사람들을 불러모으는 해예요.',
+        kw:['주변을 밝히는','사교적인','배려가 자연스러운'], tip:'이번 달엔 말을 못 걸어본 사람에게 먼저 웃음 한 번을 건네보세요.', temp:74 } },
+
+    { id:'butterfly', num:'XI', ko:'나비', en:'THE BUTTERFLY', tone:'#c6a3e8', seed:11,
+      reunion:{ title:'변신을 위한 고치, 지금은 준비의 시간',
+        desc:'이 카드는 관계가 아니라 나의 변화를 먼저 말해요. 내가 달라지면 상대가 보는 나도 달라져요. 지금은 고치 속에서 나를 가꿀 때예요.',
+        kw:['변화를 준비하는','새로워지고 싶은','감정의 결이 섬세한'], tip:'이번 달엔 헤어·옷·습관 중 하나만 새로 바꿔보고, 그 변화를 스스로 칭찬해 주세요.', temp:54 },
+      love2027:{ title:'날개를 펴는 2027, 변신이 곧 연애운',
+        desc:'2027년은 나를 새롭게 가꿀수록 사랑운이 따라오는 해예요. 겉모습보다 마음의 자신감이 먼저 자라나는 카드예요.',
+        kw:['새로움에 열린','감각이 좋은','응원을 잘하는'], tip:'이번 달엔 해보고 싶었던 스타일이나 취미를 하나 골라 직접 시도해 보세요.', temp:72 } },
+
+    { id:'seed', num:'XII', ko:'새순', en:'THE SEED', tone:'#9ec9a8', seed:12,
+      reunion:{ title:'겨울 뒤에 오는 작은 싹, 서두르지 않기',
+        desc:'이 카드는 천천히 자라는 것을 그려요. 급하게 결과를 내려 하면 작은 싹을 다칠 수 있어요. 지금은 시간이 주는 힘을 믿어 보는 때예요.',
+        kw:['시간이 필요한','천천히 마음을 여는','따뜻한 마음을 가진'], tip:'이번 달엔 연락의 간격을 조급해하지 말고, 내 하루 루틴을 먼저 단단히 만들어 보세요.', temp:52 },
+      love2027:{ title:'조용히 자라는 인연, 2027의 새순',
+        desc:'2027년엔 갑작스러운 설렘보다 알아갈수록 좋아지는 인연이 잘 맞아요. 작은 관심이 싹이 되는 해예요.',
+        kw:['꾸준한','성실한','작은 것에 감사할 줄 아는'], tip:'이번 달엔 자주 마주치는 사람의 이름을 기억해 두고 한 번 더 인사해 보세요.', temp:66 } },
+
+    { id:'thread', num:'XIII', ko:'인연의 실', en:'THE RED THREAD', tone:'#e29a9a', seed:13,
+      reunion:{ title:'끊어지지 않은 인연의 실, 단단히 묶기 전에',
+        desc:'두 사람을 잇는 실은 아직 남아 있지만, 실을 세게 당기면 끊어질 수 있어요. 지금은 느슨하게 쥐고, 서로의 리듬을 기다려 주는 게 카드의 뜻이에요.',
+        kw:['인연을 오래 기억하는','거리를 조절하는','마음이 깊은'], tip:'이번 달엔 연락이 없어도 흔들리지 않을 나만의 약속을 먼저 잡아 두세요.', temp:68 },
+      love2027:{ title:'어디선가 이어질 실, 2027의 인연선',
+        desc:'2027년엔 지인의 소개나 오래된 인연에서 실이 이어지기 쉬워요. 새 사람보다 다시 만난 사람에게서 설렘이 열릴 수 있어요.',
+        kw:['오래 알아온 사이인','소개로 이어지는','믿음직한'], tip:'이번 달엔 오랜만에 연락할 친구 한 명에게 가벼운 안부와 약속을 청해 보세요.', temp:76 } },
+
+    { id:'boat', num:'XIV', ko:'돛단배', en:'THE BOAT', tone:'#8fc1d4', seed:14,
+      reunion:{ title:'바람이 바뀌면 다시 닿을 자리',
+        desc:'이 카드는 흐름을 타는 것을 그려요. 억지로 노를 젓기보다, 마음이 움직이는 방향을 지켜보면 언제 연락해야 할지 감이 올 거예요.',
+        kw:['자유로운','속도가 있는','멀리서 지켜보는'], tip:'이번 달엔 연락할 날을 하나 정해 두고, 그날 기분이 따라주면 가볍게 보내요.', temp:62 },
+      love2027:{ title:'돛을 펴면 바람이 오는 2027',
+        desc:'2027년은 여행, 이동, 새 환경에서 연애운이 열려요. 움직이는 자리에 좋은 인연이 함께해요.',
+        kw:['여행을 즐기는','즉흥적인 걸 좋아하는','새 자리에서 어울리는'], tip:'이번 달엔 주말에 평소 안 가본 동네나 근교에 다녀와 보세요.', temp:80 } }
+  ];
+
+  /* 모드별 질문·선택지 */
+  var MODES = {
+    reunion: {
+      key:'reunion', label:'재회 · 속마음', gaugeLabel:'재회 흐름 온도', kwLabel:'상대 성향 키워드',
+      q1: { title:'마지막 연락은 언제였나요?', sub:'대략적인 시기면 충분해요', options:[
+        { label:'이번 주', delta:7, phrase:'아직 온기가 남아 있는 때라, 서두르지 않으면 작은 계기 하나로 대화가 열리기 쉬워요.' },
+        { label:'2~4주 전', delta:3, phrase:'한 템포 숨을 고르는 구간이에요. 이제 마음이 조금씩 정리되며 진짜 하고 싶은 말이 남기 시작해요.' },
+        { label:'한두 달 전', delta:0, phrase:'표면의 감정은 가라앉고, 서로의 생각을 곱씹는 시간이 지났어요. 그만큼 한 번의 연락이 가볍지 않게 다가와요.' },
+        { label:'더 오래됐어요', delta:-4, phrase:'오랜 시간이 지난 만큼, 급하게 물꼬를 트기보다 지금의 각자 삶을 다독이는 쪽이 카드와 잘 맞아요.' }
+      ]},
+      q2: { title:'지금 내가 더 바라는 것은?', sub:'솔직하게 하나만 골라 주세요', options:[
+        { label:'상대 속마음 알기', delta:1, phrase:'그 사람의 진심을 알고 싶다면, 확인하려는 질문보다 궁금했다는 표현이 통하기 쉬워요.', tip:'근황은 지인이나 공개된 소식으로만 가볍게 듣고, 직접 묻는 건 한 가지만 해보세요.' },
+        { label:'먼저 연락할 타이밍', delta:2, phrase:'연락의 때를 고민 중이라면, 이 달은 길게 고민하기보다 짧고 가벼운 한 줄이 잘 통하는 결이에요.', tip:'연락은 밤늦게보다 낮 시간대에, 질문 없이 두 문장 이내로 보내보세요.' },
+        { label:'다시 이어질 흐름', delta:3, phrase:'다시 이어지는 흐름을 바란다면, 한 번에 가까워지기보다 작은 대화가 쌓이는 속도가 잘 맞아요.', tip:'대화가 이어지면 바로 만남을 제안하기보다, 다음 대화의 빌미를 하나 남겨두세요.' },
+        { label:'내 마음 정리', delta:-2, phrase:'내 마음을 정리하고 싶은 마음이 앞선다면, 이 달은 관계보다 나의 하루를 먼저 챙길 때 카드가 더 안정적으로 읽혀요.', tip:'잠들기 전 오늘 내가 어떤 마음이었는지 한 줄만 적어보세요.' }
+      ]}
+    },
+    love2027: {
+      key:'love2027', label:'2027 연애 · 인연', gaugeLabel:'2027 인연 온도', kwLabel:'다가올 인연 성향 키워드',
+      q1: { title:'요즘 내 마음 상태는?', sub:'지금의 나에게 가장 가까운 쪽', options:[
+        { label:'완전 솔로', delta:1, phrase:'혼자만의 리듬이 잘 잡혀 있는 때예요. 그 여유가 새로운 인연을 알아보는 눈을 맑게 해줘요.' },
+        { label:'썸 · 관심 있는 사람', delta:3, phrase:'설레는 기운이 이미 주변에 떠 있는 때예요. 그 기운을 키우느냐 흘려보내느냐가 이번 달의 갈림길이에요.' },
+        { label:'정리 중인 마음', delta:-3, phrase:'마음의 짐을 내려놓는 중이라면, 스스로를 다그치지 않아도 괜찮아요. 비워진 자리에 좋은 기운이 들어오는 결이에요.' },
+        { label:'설렘을 준비 중', delta:2, phrase:'마음의 문을 열어 두고 있는 지금, 작은 만남과 모임이 씨앗이 되기 쉬워요.' }
+      ]},
+      q2: { title:'2027년, 가장 바라는 것은?', sub:'한 해의 마음을 하나만 골라 주세요', options:[
+        { label:'설레는 연애 시작', delta:2, phrase:'설레는 시작을 바란다면, 낯선 자리보다 익숙한 동선(동네·취미·지인 소개)에서 인연이 닿기 쉬워요.', tip:'평소 안 가던 동네 카페나 모임에 한 번 발을 들여보세요.' },
+        { label:'오래 갈 사람 만나기', delta:1, phrase:'오래 갈 사람을 바란다면, 첫인상의 화려함보다 대화의 온도를 천천히 확인하는 쪽이 잘 맞아요.', tip:'대화가 두세 번 이어지는 사람에게 한 번 더 시간을 내어 보세요.' },
+        { label:'관계가 더 깊어지기', delta:2, phrase:'관계를 깊게 하고 싶다면, 표현을 한 스푼 더 얹는 것이 이번 달의 열쇠예요.', tip:'고마웠던 순간 한 가지를 오늘 한 사람에게 말로 전해 보세요.' },
+        { label:'나답게 빛나기', delta:0, phrase:'나답게 빛나고 싶다면, 연애는 서두르지 않아도 괜찮아요. 좋아하는 것에 시간을 쓸수록 같은 결의 사람이 눈에 들어와요.', tip:'취미에 쓰는 시간을 이번 달엔 조금 늘려 보세요.' }
+      ]}
+    }
+  };
+
+  function gaugeNote(t, mode){
+    if(t >= 80) return mode === 'reunion'
+      ? '지금 흐름이 꽤 따뜻해요 — 작은 용기가 잘 통하는 때'
+      : '기운이 활짝 열린 해예요 — 먼저 움직일수록 좋은 인연이 보여요';
+    if(t >= 65) return mode === 'reunion'
+      ? '천천히 데워지는 중 — 속도를 서두르지 않아도 괜찮아요'
+      : '잔잔히 데워지는 중 — 작은 만남이 씨앗이 되는 때예요';
+    if(t >= 52) return mode === 'reunion'
+      ? '잔잔히 흐르는 중 — 상대보다 내 리듬을 먼저 챙겨요'
+      : '천천히 흐르는 중 — 내가 좋아하는 일에 시간을 써 보세요';
+    return mode === 'reunion'
+      ? '조금 흐린 날 — 오늘은 나를 돌보는 쪽이 먼저예요'
+      : '마음의 준비가 필요한 때 — 나를 다독이는 게 먼저예요';
+  }
+
+  /* ---------------------------------------------------------------------
+     SVG 카드 빌더
+  --------------------------------------------------------------------- */
+  function cardFaceSVG(card, uid, extraDefs){
+    var g = 'bg' + uid, gl = 'gl' + uid;
+    return '<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(card.ko) + ' 카드">' +
+      '<defs>' +
+        '<linearGradient id="' + g + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#20325a"/><stop offset=".55" stop-color="#182644"/><stop offset="1" stop-color="#0e1830"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="' + gl + '" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0" stop-color="' + card.tone + '" stop-opacity=".5"/>' +
+          '<stop offset=".55" stop-color="' + card.tone + '" stop-opacity=".14"/>' +
+          '<stop offset="1" stop-color="' + card.tone + '" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<mask id="mooncut"><rect x="0" y="0" width="200" height="300" fill="#fff"/><circle cx="116" cy="142" r="30" fill="#000"/></mask>' +
+        (extraDefs || '') +
+      '</defs>' +
+      '<rect width="200" height="300" rx="14" fill="url(#' + g + ')"/>' +
+      '<circle cx="100" cy="150" r="96" fill="url(#' + gl + ')"/>' +
+      starDust(card.seed) +
+      '<path d="M18 284 V99 A82 82 0 0 1 182 99 V284" fill="none" stroke="' + GOLD + '" stroke-width="1.4" stroke-opacity=".65"/>' +
+      '<path d="M25 284 V102 A75 75 0 0 1 175 102 V284" fill="none" stroke="' + GOLD + '" stroke-width="1" stroke-opacity=".28"/>' +
+      '<text x="100" y="38" text-anchor="middle" font-size="11" letter-spacing="3" fill="' + GOLD_L + '" font-family="' + SVG_SERIF + '">' + esc(card.num) + '</text>' +
+      MOTIF[card.id](card.tone) +
+      '<text x="100" y="277" text-anchor="middle" font-size="13" letter-spacing="4" fill="' + CREAM + '" font-family="' + SVG_SERIF + '">' + esc(card.ko) + '</text>' +
+    '</svg>';
+  }
+
+  function cardBackSVG(uid, seed){
+    var bg = 'bbg' + uid, gl = 'bgl' + uid, mk = 'bmk' + uid;
+    return '<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="' + bg + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#253a67"/><stop offset=".55" stop-color="#192848"/><stop offset="1" stop-color="#101a33"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="' + gl + '" cx="50%" cy="45%" r="55%">' +
+          '<stop offset="0" stop-color="' + GOLD_L + '" stop-opacity=".32"/><stop offset="1" stop-color="' + GOLD_L + '" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<mask id="' + mk + '"><rect width="200" height="300" fill="#fff"/><circle cx="112" cy="142" r="20" fill="#000"/></mask>' +
+      '</defs>' +
+      '<rect width="200" height="300" rx="14" fill="url(#' + bg + ')"/>' +
+      '<rect width="200" height="300" rx="14" fill="url(#' + gl + ')"/>' +
+      starDust(seed) +
+      '<rect x="9" y="9" width="182" height="282" rx="10" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-opacity=".85"/>' +
+      '<rect x="15" y="15" width="170" height="270" rx="6" fill="none" stroke="' + GOLD + '" stroke-width="1" stroke-opacity=".35"/>' +
+      '<path d="M34 258 V118 A66 66 0 0 1 166 118 V258" fill="none" stroke="' + GOLD + '" stroke-width="1.2" stroke-opacity=".6"/>' +
+      '<circle cx="96" cy="140" r="27" fill="' + GOLD_L + '" opacity=".92" mask="url(#' + mk + ')"/>' +
+      spark(113, 130, 5, '#fff8e6', .95) +
+      spark(100, 198, 8, GOLD_L, .95) + spark(100, 198, 3.2, '#fffaf0', .95) +
+      spark(46, 52, 4.5, GOLD_L, .8) + spark(154, 52, 4.5, GOLD_L, .8) +
+      spark(46, 250, 3.4, GOLD_L, .6) + spark(154, 250, 3.4, GOLD_L, .6) +
+      '<text x="100" y="243" text-anchor="middle" font-size="11" letter-spacing="4" fill="#c9b78f" font-family="' + SVG_SERIF + '">사주와별</text>' +
+    '</svg>';
+  }
+
+  /* ---------------------------------------------------------------------
+     상태와 화면 흐름
+  --------------------------------------------------------------------- */
+  var state = { mode:null, step:0, answers:[], cards:[], picked:-1, card:null, temp:0 };
+  var quizLocked = false;
+  var drawLocked = true;
+  var toastTimer = null;
+  var copyBtnTimer = null;
+
+  function showScreen(name){
+    ['intro', 'quiz', 'draw'].forEach(function(n){
+      var el = document.getElementById('screen-' + n);
+      if(!el) return;
+      if(n === name){ el.classList.add('active'); } else { el.classList.remove('active'); }
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* --- 인트로 --- */
+  function startMode(modeKey){
+    state.mode = modeKey;
+    state.step = 0;
+    state.answers = [];
+    state.picked = -1;
+    state.card = null;
+    renderQuiz();
+    showScreen('quiz');
+  }
+
+  /* --- 질문 --- */
+  function renderQuiz(){
+    var m = MODES[state.mode];
+    var q = state.step === 0 ? m.q1 : m.q2;
+    $('#quizStep').textContent = (state.step + 1) + ' / 2';
+    $('#quizModePill').textContent = m.label;
+    $('#quizProgressBar').style.width = state.step === 0 ? '50%' : '100%';
+    $('#quizQ').textContent = q.title;
+    $('#quizSub').textContent = q.sub;
+    var box = $('#quizChips');
+    box.innerHTML = '';
+    q.options.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = o.label;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ pickAnswer(i, b); });
+      box.appendChild(b);
+    });
+  }
+
+  function pickAnswer(i, btn){
+    if(quizLocked) return;
+    quizLocked = true;
+    var m = MODES[state.mode];
+    var q = state.step === 0 ? m.q1 : m.q2;
+    state.answers[state.step] = q.options[i];
+    btn.classList.add('on');
+    btn.setAttribute('aria-pressed', 'true');
+    setTimeout(function(){
+      quizLocked = false;
+      if(state.step === 0){
+        state.step = 1;
+        renderQuiz();
+        window.scrollTo(0, 0);
+      } else {
+        enterDraw();
+      }
+    }, 320);
+  }
+
+  /* --- 카드 섞기 & 뽑기 --- */
+  function sampleThree(){
+    var idx = DECK.map(function(_, i){ return i; });
+    var i, j, t;
+    for(i = idx.length - 1; i > 0; i--){
+      j = randInt(i + 1);
+      t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+    }
+    return [DECK[idx[0]], DECK[idx[1]], DECK[idx[2]]];
+  }
+
+  function buildStage(){
+    var stage = $('#drawStage');
+    state.cards = sampleThree();
+    state.picked = -1;
+    state.card = null;
+    var html = '';
+    state.cards.forEach(function(card, i){
+      html += '<button type="button" class="card-slot" data-pos="' + i + '" aria-label="뒷면 카드 ' + (i + 1) + ' 뒤집기">' +
+        '<span class="card-inner">' +
+          '<span class="card-face back">' + cardBackSVG('b' + i, 100 + i * 13) + '</span>' +
+          '<span class="card-face front">' + cardFaceSVG(card, 'f' + i) + '</span>' +
+        '</span>' +
+      '</button>';
+    });
+    html += '<div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>';
+    stage.innerHTML = html;
+    $$('.card-slot', stage).forEach(function(slot){
+      slot.addEventListener('click', function(){ onPick(slot); });
+    });
+  }
+
+  function enterDraw(){
+    var m = MODES[state.mode];
+    $('#drawModePill').textContent = m.label;
+    $('#drawTitle').textContent = '카드를 섞고 있어요…';
+    $('#drawSub').textContent = '잠깐만 기다려 주세요 ✦';
+    $('#drawHint').textContent = '카드를 누르면 뒤집혀요';
+    $('#drawBack').style.visibility = 'visible';
+    hideResult();
+    buildStage();
+    showScreen('draw');
+    drawLocked = true;
+    var stage = $('#drawStage');
+    stage.classList.remove('shuffling');
+    void stage.offsetWidth;
+    stage.classList.add('shuffling');
+    setTimeout(function(){
+      stage.classList.remove('shuffling');
+      drawLocked = false;
+      if(state.picked !== -1) return;
+      $('#drawTitle').textContent = '마음에 끌리는 카드 1장';
+      $('#drawSub').textContent = '눌러서 뒤집어 보세요 ✦';
+    }, 880);
+  }
+
+  function onPick(slot){
+    if(drawLocked || state.picked !== -1) return;
+    drawLocked = true;
+    var pos = parseInt(slot.getAttribute('data-pos'), 10);
+    state.picked = pos;
+    $('#drawBack').style.visibility = 'hidden';
+    $$('.card-slot', $('#drawStage')).forEach(function(s){
+      if(s === slot){ s.classList.add('is-picked'); }
+      else { s.classList.add('is-out'); }
+    });
+    $('#drawTitle').textContent = '카드가 열렸어요 ✦';
+    $('#drawSub').textContent = MODES[state.mode].label + ' · 뽑은 카드 한 장';
+    $('#drawHint').textContent = '';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        slot.classList.add('is-flipped');
+        burstSparks();
+      });
+    });
+    setTimeout(function(){
+      revealResult(state.cards[pos]);
+    }, 1450);
+  }
+
+  function burstSparks(){
+    var layer = $('#sparkLayer');
+    if(!layer) return;
+    var n = 16, i;
+    for(i = 0; i < n; i++){
+      var sp = document.createElement('span');
+      sp.className = 'sp';
+      var ang = (Math.PI * 2) * (i / n) + (Math.random() - .5) * .55;
+      var dist = 68 + Math.random() * 82;
+      sp.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      sp.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      sp.style.setProperty('--dl', (Math.random() * 0.14).toFixed(2) + 's');
+      sp.style.setProperty('--fs', (10 + Math.random() * 12).toFixed(1) + 'px');
+      sp.style.setProperty('--sc', (0.5 + Math.random() * 0.8).toFixed(2));
+      sp.textContent = (i % 3 === 0) ? '✧' : '✦';
+      layer.appendChild(sp);
+    }
+    var ring = document.createElement('span');
+    ring.className = 'flash-ring';
+    layer.appendChild(ring);
+    setTimeout(function(){
+      var l = $('#sparkLayer');
+      if(l) l.innerHTML = '';
+    }, 1600);
+  }
+
+  /* --- 결과 --- */
+  function hideResult(){
+    var wrap = $('#resultWrap');
+    if(!wrap) return;
+    wrap.hidden = true;
+    wrap.classList.remove('show');
+    var fill = $('#rGaugeFill');
+    if(fill) fill.style.width = '0%';
+  }
+
+  function animateCount(el, from, to, dur){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      el.textContent = to;
+      return;
+    }
+    var t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function revealResult(card){
+    var m = MODES[state.mode];
+    var d = card[state.mode];
+    var q1 = state.answers[0], q2 = state.answers[1];
+    var temp = Math.max(45, Math.min(94, Math.round(d.temp + q1.delta + q2.delta)));
+    state.card = card;
+    state.temp = temp;
+
+    $('#rModeTag').textContent = m.label;
+    $('#rCardSvg').innerHTML = cardFaceSVG(card, 'r');
+    $('#rNum').textContent = card.num;
+    $('#rName').textContent = card.ko;
+    $('#rEn').textContent = card.en;
+    $('#rTitle').textContent = '「' + d.title + '」';
+    $('#rGaugeLabel').textContent = m.gaugeLabel;
+    $('#rPicks').innerHTML = '<span>내가 고른 답</span><b>' + esc(q1.label) + '</b><b>' + esc(q2.label) + '</b>';
+    $('#rFlow').textContent = q1.phrase + ' ' + d.desc + ' ' + q2.phrase;
+    $('#rGaugeNote').textContent = gaugeNote(temp, state.mode);
+    $('#rKeywordsLabel').textContent = m.kwLabel;
+    $('#rKeywords').innerHTML = d.kw.map(function(k){ return '<span class="kw">' + esc(k) + '</span>'; }).join('');
+    $('#rTip').textContent = d.tip + ' ' + q2.tip;
+    $('#rTempNum').textContent = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? temp : '0';
+
+    var ta = $('#copyFallback');
+    ta.value = '';
+    ta.style.display = 'none';
+    resetCopyBtn();
+    refreshCta();
+
+    var wrap = $('#resultWrap');
+    wrap.hidden = false;
+    wrap.classList.remove('show');
+    void wrap.offsetWidth;
+    wrap.classList.add('show');
+
+    var fill = $('#rGaugeFill');
+    fill.style.width = '0%';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ fill.style.width = temp + '%'; });
+    });
+    animateCount($('#rTempNum'), 0, temp, 900);
+    setTimeout(function(){
+      try { wrap.scrollIntoView({ behavior:'smooth', block:'start' }); }
+      catch(e){ wrap.scrollIntoView(); }
+    }, 280);
+  }
+
+  /* --- 공유 문구 & 복사 --- */
+  function buildShareText(){
+    var m = MODES[state.mode], c = state.card, d = c[state.mode];
+    var pageUrl = (location.protocol === 'http:' || location.protocol === 'https:') ? location.href.split('#')[0] : '';
+    return [
+      '✦ 사주와별 — 2027 연애·재회 카드 뽑기',
+      '[' + m.label + '] 내가 뽑은 카드: ' + c.num + ' ' + c.ko + ' (' + c.en + ')',
+      '',
+      '「' + d.title + '」',
+      m.gaugeLabel + ': ' + state.temp + '%',
+      '성향 키워드: ' + d.kw.join(' / '),
+      '이번 달 팁: ' + d.tip,
+      '',
+      '너도 카드 한 장 뽑아봐 → ' + (pageUrl || '프로필 링크에서!'),
+      '(재미로 보는 무료 미니 테스트 · 사주와별)'
+    ].join('\n');
+  }
+
+  function resetCopyBtn(){
+    var txt = $('#btnCopyText');
+    if(txt) txt.textContent = '내 결과 문구 복사하기';
+    clearTimeout(copyBtnTimer);
+  }
+
+  function fallbackCopy(text){
+    var ta = $('#copyFallback');
+    ta.style.display = 'block';
+    ta.value = text;
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch(e){ ok = false; }
+    if(ok){
+      ta.style.display = 'none';
+      ta.blur();
+    }
+    return ok;
+  }
+
+  function copyResult(){
+    if(!state.card) return;
+    var text = buildShareText();
+    function done(ok){
+      if(ok){
+        $('#btnCopyText').textContent = '복사됐어요 ✓';
+        clearTimeout(copyBtnTimer);
+        copyBtnTimer = setTimeout(resetCopyBtn, 1800);
+        toast('결과 문구가 복사됐어요! 스레드·카톡에 붙여넣어 보세요 ✦');
+      } else {
+        toast('복사가 막혔어요. 아래 문구를 길게 눌러 복사해 주세요');
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* --- CTA --- */
+  function refreshCta(){
+    var btn = $('#ctaBtn'), note = $('#ctaNote');
+    if(!btn) return;
+    var hasUrl = /^https?:\/\//i.test(KMONG_URL);
+    if(hasUrl){
+      btn.setAttribute('href', KMONG_URL);
+      btn.setAttribute('target', '_blank');
+      btn.setAttribute('rel', 'noopener noreferrer');
+      note.textContent = '크몽에서 사주와별의 맞춤 리포트를 만나보세요';
+    } else {
+      btn.setAttribute('href', '#');
+      btn.removeAttribute('target');
+      btn.removeAttribute('rel');
+      note.textContent = '크몽 심사 완료 후 링크가 연결됩니다 · 지금은 준비 중이에요';
+    }
+  }
+
+  /* --- 토스트 --- */
+  function toast(msg){
+    var t = $('#toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  /* --- 밤하늘 별 --- */
+  function initStars(){
+    var sky = $('#sky');
+    if(!sky) return;
+    var i, s, size;
+    for(i = 0; i < 46; i++){
+      s = document.createElement('i');
+      size = (Math.random() < .8 ? 1 + Math.random() * 1.3 : 2 + Math.random() * 1.6);
+      s.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;' +
+        'width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) + 'px;' +
+        '--dur:' + (2.4 + Math.random() * 3.2).toFixed(1) + 's;--del:' + (Math.random() * 3).toFixed(1) + 's;' +
+        (Math.random() < .3 ? 'background:#e9c987;' : '');
+      sky.appendChild(s);
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     이벤트 연결 & 시작
+  --------------------------------------------------------------------- */
+  function init(){
+    initStars();
+    refreshCta();
+
+    $$('.mode-card').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        startMode(btn.getAttribute('data-mode'));
+      });
+    });
+
+    $('#quizBack').addEventListener('click', function(){
+      if(quizLocked) return;
+      if(state.step === 1){
+        state.step = 0;
+        renderQuiz();
+        window.scrollTo(0, 0);
+      } else {
+        state.mode = null;
+        showScreen('intro');
+      }
+    });
+
+    $('#drawBack').addEventListener('click', function(){
+      if(state.picked !== -1) return;
+      state.step = 1;
+      renderQuiz();
+      showScreen('quiz');
+    });
+
+    $('#btnCopy').addEventListener('click', copyResult);
+
+    $('#btnAgain').addEventListener('click', function(){
+      if(state.mode) enterDraw();
+    });
+
+    $('#btnRestart').addEventListener('click', function(){
+      state.mode = null;
+      state.step = 0;
+      state.answers = [];
+      state.picked = -1;
+      state.card = null;
+      hideResult();
+      showScreen('intro');
+    });
+
+    $('#ctaBtn').addEventListener('click', function(e){
+      if(!/^https?:\/\//i.test(KMONG_URL)){
+        e.preventDefault();
+        toast('크몽 심사가 끝나면 이 버튼으로 바로 연결돼요 ✦');
+        var b = $('#ctaBtn');
+        b.classList.remove('shake');
+        void b.offsetWidth;
+        b.classList.add('shake');
+      }
+    });
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
