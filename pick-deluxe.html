@@ -87,8 +87,8 @@ textarea.in{max-height:168px;overflow-y:auto}
 
 /* 3. 뽑기 */
 #v-pick{padding-left:0;padding-right:0;justify-content:space-evenly;gap:18px;padding-bottom:env(safe-area-inset-bottom)}
-.slots{position:relative;pointer-events:none;z-index:2;display:flex;justify-content:center;gap:clamp(5px,1vw,14px);padding:0 20px;width:100%}
-.slot{position:relative;width:min(calc((100% - 6*clamp(5px,1vw,14px))/var(--c)),var(--w));aspect-ratio:3/5;border:1px dashed rgba(236,231,225,.4);border-radius:6px}
+.slots{position:relative;pointer-events:none;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sg);max-width:100%}
+.slot{position:relative;width:var(--sw);aspect-ratio:3/5;border:1px dashed rgba(236,231,225,.4);border-radius:6px}
 .fly{position:absolute;inset:-1px;transform-origin:0 0}
 .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 .flip.on{transform:rotateY(180deg)}
@@ -510,10 +510,24 @@ textarea{width:100%;max-width:440px;height:190px;margin-top:14px;padding:16px;bo
     const wide = innerWidth > 760, short = innerHeight < 640;
     width = wide ? (short ? 104 : 140) : (short ? 88 : 108); step = wide ? 42 : 34;
     fan.style.setProperty('--cw', width + 'px');
+    fitSlots();
     const pad = fan.clientWidth / 2 - width / 2;
     rail.style.width = pad * 2 + step * 77 + width + 'px';
     buttons.forEach((b, i) => { b.style.left = pad + i * step + 'px'; });
     bend();
+  };
+  // 뽑은 카드는 남는 자리에 들어가는 가장 큰 크기로 보여줘요 (한 줄 또는 두 줄)
+  const fitSlots = () => {
+    const n = PLAN.cards, box = $('slots'), gap = innerWidth > 760 ? 14 : 8;
+    const room = innerHeight - document.querySelector('header').offsetHeight - box.previousElementSibling.offsetHeight - fan.offsetHeight - 52;
+    let best = { w: 0 };
+    for (const rows of [1, 2]) {
+      const per = Math.ceil(n / rows), w = Math.min((innerWidth - 28 - gap * (per - 1)) / per, (room - gap * (rows - 1)) / rows * .6, 140);
+      if (w > best.w) best = { w: Math.floor(w), per };
+    }
+    const w = Math.max(best.w, 40);
+    box.style.setProperty('--sw', w + 'px'); box.style.setProperty('--sg', gap + 'px');
+    box.style.width = w * best.per + gap * (best.per - 1) + 'px';
   };
   const bend = () => {
     const half = fan.clientWidth / 2, mid = fan.scrollLeft + half, reach = Math.max(half, 1);
@@ -526,8 +540,6 @@ textarea{width:100%;max-width:440px;height:190px;margin-top:14px;padding:16px;bo
   const toPick = () => {
     const n = PLAN.cards;
     picks = []; up = -1; rail.classList.remove('has');
-    $('slots').style.setProperty('--c', Math.max(n, 5));
-    $('slots').style.setProperty('--w', `min(104px, ${n > 5 ? 15 : 16}svh)`);
     $('slots').innerHTML = '<div class="slot"></div>'.repeat(n);
     rail.innerHTML = order.map((_, i) => `<button type="button" tabindex="${i === 38 ? 0 : -1}" aria-label="${i + 1}번째 카드 보기">${BACK}</button>`).join('');
     buttons = [...rail.children];
@@ -558,7 +570,7 @@ textarea{width:100%;max-width:440px;height:190px;margin-top:14px;padding:16px;bo
     const x = b.offsetLeft - fan.scrollLeft, edge = width * .08 + 14, over = x < edge ? x - edge : Math.max(0, x + width + edge - fan.clientWidth);
     if (over) fan.scrollBy({ left: over, behavior: still ? 'auto' : 'smooth' });
   };
-  const pick = (i) => {
+  const pick = (i, key) => {
     const n = PLAN.cards, b = buttons[i];
     if (picks.length >= n || b.classList.contains('out')) return;
     const card = order[i], slot = $('slots').children[picks.length], from = b.getBoundingClientRect();
@@ -575,7 +587,7 @@ textarea{width:100%;max-width:440px;height:190px;margin-top:14px;padding:16px;bo
     count();
     $('live').textContent = `${picks.length}번째 카드, ${label(card)}`;
     if (last) { $('count').textContent = `${n}장을 모두 뽑았어요.`; return; }
-    if (document.activeElement === b) move(i, 1);
+    if (key) move(i, 1);   // 자판으로 고를 때만 다음 카드로 옮겨가요
   };
   const move = (i, dir) => {
     let j = i;
@@ -590,7 +602,7 @@ textarea{width:100%;max-width:440px;height:190px;margin-top:14px;padding:16px;bo
   rail.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || moved) return;
     const i = buttons.indexOf(b), key = e.detail === 0;
     if (i !== up) raise(i);
-    else if ((key || e.target.closest('.choose')) && performance.now() - upAt > 300) pick(i);   // 두 번 연달아 눌러도 바로 뽑히지 않게
+    else if ((key || e.target.closest('.choose')) && performance.now() - upAt > 300) pick(i, key);   // 두 번 연달아 눌러도 바로 뽑히지 않게
   });
   $('v-pick').addEventListener('click', (e) => { if (up >= 0 && !moved && !e.target.closest('.rail button')) lower(); });
   rail.addEventListener('keydown', (e) => {
